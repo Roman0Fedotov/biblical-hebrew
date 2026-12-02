@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Древнееврейский алфавит</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#fff;color:#161616;font-family:Arial,sans-serif}main{text-align:center;width:min(100%,420px);padding:24px}#letter{font-family:"SBL Hebrew","Ezra SIL","Noto Sans Hebrew","Times New Roman",serif;font-size:clamp(90px,24vw,136px);line-height:1.55;display:flex;justify-content:center;align-items:center;gap:30px;min-height:180px}#answer{height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}#name{font-size:32px}#pronunciation{font-size:20px;color:#666}button{font:inherit;font-size:18px;border:1px solid #222;border-radius:9px;background:#222;color:white;min-width:210px;padding:15px 24px;cursor:pointer;margin-top:12px}button:focus-visible{outline:3px solid #777;outline-offset:4px}button:active{transform:scale(.98)}
+</style>
+</head>
+<body><main><div id="letter" lang="he" aria-label="Буква"></div><div id="answer" aria-live="polite"><div id="name"></div><div id="pronunciation"></div></div><button id="action" type="button">Показать ответ</button></main>
+<script>
+const cards=[["א","","алеф","—"],["ב","","бет","б, в"],["ג","","гимель","г"],["ד","","далет","д"],["ה","","хе","английское h"],["ו","","вав","английское w"],["ז","","зайин","з"],["ח","","хет","х"],["ט","","тет","т"],["י","","йод","й"],["כ","ך","каф","к, х"],["ל","","лямед","л"],["מ","ם","мем","м"],["נ","ן","нун","н"],["ס","","самех","с"],["ע","","айин","—"],["פ","ף","пе","п, ф"],["צ","ץ","цаде","ц"],["ק","","коф","к"],["ר","","реш","р"],["שׂ","","син","с"],["שׁ","","шин","ш"],["ת","","тав","т"]];
+const letter=document.getElementById('letter'),name=document.getElementById('name'),pronunciation=document.getElementById('pronunciation'),button=document.getElementById('action');let deck=[],current=null,revealed=false;
+function refill(){deck=[...cards];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}if(deck[0]===current)[deck[0],deck[1]]=[deck[1],deck[0]];}
+function next(){if(!deck.length)refill();current=deck.shift();letter.replaceChildren();for(const glyph of current.slice(0,2).filter(Boolean)){const span=document.createElement('span');span.textContent=glyph;span.dir='rtl';letter.append(span);}name.textContent='';pronunciation.textContent='';button.textContent='Показать ответ';revealed=false;}
+button.addEventListener('click',()=>{if(revealed){next();}else{name.textContent=current[2];pronunciation.textContent=current[3];button.textContent='Следующая буква';revealed=true;}});next();
+</script></body></html>
